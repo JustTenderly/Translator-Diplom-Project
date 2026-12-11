@@ -10,50 +10,55 @@ import { PracticePage } from "./pages/PracticePage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { TranslationPage } from "./pages/TranslationPage";
+import { ProtectedRoute } from "./routes/ProtectedRoute";
 
 function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<AppLayout></AppLayout>}>
-          <Route index element={<LandingPage></LandingPage>}></Route>
+        <Route path="/" element={<LandingPage></LandingPage>}></Route>
 
-          <Route
-            path="/dashboard"
-            element={<DashboardPage></DashboardPage>}
-          ></Route>
+        <Route path="/login" element={<LoginPage></LoginPage>}></Route>
 
-          <Route
-            path="/translate"
-            element={<TranslationPage></TranslationPage>}
-          ></Route>
+        <Route
+          path="/registration"
+          element={<RegisterPage></RegisterPage>}
+        ></Route>
 
-          <Route
-            path="/dictionary"
-            element={<DictionaryPage></DictionaryPage>}
-          ></Route>
+        <Route element={<ProtectedRoute></ProtectedRoute>}>
+          <Route element={<AppLayout></AppLayout>}>
+            <Route
+              path="/dashboard"
+              element={<DashboardPage></DashboardPage>}
+            ></Route>
 
-          <Route
-            path="/flashcard"
-            element={<FlashcardPage></FlashcardPage>}
-          ></Route>
+            <Route
+              path="/translate"
+              element={<TranslationPage></TranslationPage>}
+            ></Route>
 
-          <Route
-            path="/practice"
-            element={<PracticePage></PracticePage>}
-          ></Route>
+            <Route
+              path="/dictionary"
+              element={<DictionaryPage></DictionaryPage>}
+            ></Route>
 
-          <Route path="/profile" element={<ProfilePage></ProfilePage>}></Route>
+            <Route
+              path="/flashcard"
+              element={<FlashcardPage></FlashcardPage>}
+            ></Route>
 
-          <Route path="/login" element={<LoginPage></LoginPage>}></Route>
+            <Route
+              path="/practice"
+              element={<PracticePage></PracticePage>}
+            ></Route>
 
-          <Route
-            path="/registration"
-            element={<RegisterPage></RegisterPage>}
-          ></Route>
-
-          <Route path="*" element={<NotFoundPage></NotFoundPage>}></Route>
+            <Route
+              path="/profile"
+              element={<ProfilePage></ProfilePage>}
+            ></Route>
+          </Route>
         </Route>
+        <Route path="*" element={<NotFoundPage></NotFoundPage>}></Route>
       </Routes>
     </>
   );
