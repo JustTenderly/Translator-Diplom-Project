@@ -1,6 +1,16 @@
-import { NavLink, Outlet } from "react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { NavLink, Outlet, useNavigate } from "react-router";
 
 export function AppLayout() {
+  const queryClient = useQueryClient();
+
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    localStorage.removeItem("accessToken");
+    queryClient.clear();
+    navigate("/", { replace: true });
+  }
   return (
     <>
       <header>
@@ -11,8 +21,7 @@ export function AppLayout() {
           <NavLink to="/flashcard">Flashcard</NavLink>
           <NavLink to="/practice">Practice</NavLink>
           <NavLink to="/profile">Profile</NavLink>
-          <NavLink to="/login">Log in</NavLink>
-          <NavLink to="/registration">Sign up</NavLink>
+          <button onClick={handleLogout}>Log out</button>
         </nav>
       </header>
       <main>
