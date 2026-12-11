@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { useLogin } from "../features/hooks/useLogin";
+import { useLogin } from "../features/auth/hooks/useLogin";
 
 export function LoginPage() {
   const [email, setEmail] = useState<string>("");

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { useRegister } from "../features/hooks/useRegister";
+import { useRegister } from "../features/auth/hooks/useRegister";
 
 export function RegisterPage() {
   const [nickname, setNickname] = useState<string>("");

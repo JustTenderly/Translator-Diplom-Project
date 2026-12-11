@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { register } from "../auth/auth.api";
+import { register } from "../api/auth.api";
 
 export function useRegister() {
   const registerMutation = useMutation({
