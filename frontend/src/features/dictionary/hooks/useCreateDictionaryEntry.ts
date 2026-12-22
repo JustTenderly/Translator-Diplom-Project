@@ -9,5 +9,5 @@ export function useCreateDictionaryEntry() {
       queryClient.invalidateQueries({ queryKey: ["dictionaryEntries"] }),
   });
 
-  return queryCreateDictionaryEntry.data;
+  return queryCreateDictionaryEntry;
 }

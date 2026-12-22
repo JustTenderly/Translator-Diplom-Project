@@ -5,6 +5,7 @@ type DictionaryListProps = {
   dictionaryFolders: DictionaryFolderResponse[];
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;
+  onOpen: (id: string) => void;
   isModalOpen: boolean;
 };
 
@@ -12,6 +13,7 @@ export function DictionaryList({
   dictionaryFolders,
   onEdit,
   onDelete,
+  onOpen,
   isModalOpen,
 }: DictionaryListProps) {
   return (
@@ -25,6 +27,7 @@ export function DictionaryList({
             color={dictionaryFolder.color}
             onEdit={() => onEdit(dictionaryFolder.id)}
             onDelete={() => onDelete(dictionaryFolder.id)}
+            onOpen={() => onOpen(dictionaryFolder.id)}
             isModalOpen={isModalOpen}
           ></DictionaryCard>
         );

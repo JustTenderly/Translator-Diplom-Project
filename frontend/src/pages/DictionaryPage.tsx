@@ -1,75 +1,44 @@
-import { useState } from "react";
-import { CreateFolderForm } from "../features/dictionary/components/CreateFolderForm";
-import { DictionaryList } from "../features/dictionary/components/DictionaryList";
-import { EditFolderForm } from "../features/dictionary/components/EditFolderForm";
-import { Modal } from "../features/dictionary/components/Modal";
-import { useDeleteDictionaryFolder } from "../features/dictionary/hooks/useDeleteDictionaryFolder";
-import { useDictionaryFolders } from "../features/dictionary/hooks/useDictionaryFolders";
+import { useSearchParams } from "react-router";
+import { DictionaryEntries } from "../features/dictionary/components/DictionaryEntries";
+import { DictionaryFolders } from "../features/dictionary/components/DictionaryFolders";
 
 export function DictionaryPage() {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [editingFolderId, setEditingFolderId] = useState<string | null>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const folderId = searchParams.get("folder");
 
-  const isModalOpen = isOpen || editingFolderId !== null;
+  function handleOnOpen(id: string) {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
 
-  const dictionaryFolders = useDictionaryFolders();
-  const deleteDictionaryFolder = useDeleteDictionaryFolder();
+      next.set("folder", id);
 
-  function handleDelete(id: string) {
-    deleteDictionaryFolder.mutate(id);
+      return next;
+    });
   }
 
-  function handleEdit(id: string) {
-    setEditingFolderId(id);
+  function handleOnBack() {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+
+      next.delete("folder");
+
+      return next;
+    });
   }
-
-  const dictionaryFolder = dictionaryFolders.data?.find(
-    (folder) => folder.id === editingFolderId,
-  );
-
   return (
     <>
       <h1>Dictionary</h1>
-      {dictionaryFolders.isLoading && <p>Loading</p>}
-      {dictionaryFolders.isError && <p>Error</p>}
-      {deleteDictionaryFolder.isError && (
-        <p>Failed to delete folder. Please try again.</p>
+      {folderId === null ? (
+        <DictionaryFolders onOpen={handleOnOpen}></DictionaryFolders>
+      ) : (
+        <>
+          <button onClick={handleOnBack}>Go back</button>
+          <DictionaryEntries
+            key={folderId}
+            folderId={folderId}
+          ></DictionaryEntries>
+        </>
       )}
-      {dictionaryFolders.isSuccess &&
-        (dictionaryFolders.data.length === 0 ? (
-          <>
-            <CreateFolderForm></CreateFolderForm>
-            <p>No Dictionary Folders yet</p>
-          </>
-        ) : (
-          <>
-            <button disabled={isModalOpen} onClick={() => setIsOpen(true)}>
-              Create Folder
-            </button>
-            <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-              <CreateFolderForm
-                onSuccess={() => setIsOpen(false)}
-              ></CreateFolderForm>
-            </Modal>
-            <Modal
-              isOpen={editingFolderId !== null}
-              onClose={() => setEditingFolderId(null)}
-            >
-              {dictionaryFolder && (
-                <EditFolderForm
-                  dictionaryFolder={dictionaryFolder}
-                  onSuccess={() => setEditingFolderId(null)}
-                ></EditFolderForm>
-              )}
-            </Modal>
-            <DictionaryList
-              dictionaryFolders={dictionaryFolders.data}
-              onDelete={handleDelete}
-              onEdit={handleEdit}
-              isModalOpen={isModalOpen}
-            ></DictionaryList>
-          </>
-        ))}
     </>
   );
 }
