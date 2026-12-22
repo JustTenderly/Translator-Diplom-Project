@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useCreateDictionaryEntry } from "../features/dictionary/hooks/useCreateDictionaryEntry";
+import { DictionarySaving } from "../features/translations/components/DictionarySaving";
 import { TranslationList } from "../features/translations/components/TranslationList";
 import { useDeleteTranslation } from "../features/translations/hooks/useDeleteTranslation";
 import { useTranslate } from "../features/translations/hooks/useTranslate";
@@ -11,9 +13,12 @@ export function TranslationPage() {
   const [sourceLanguage, setSourceLanguage] = useState<Languages>("en");
   const [targetLanguage, setTargetLanguage] = useState<Languages>("de");
 
+  const [selectedFolder, setSelectedFolder] = useState<string>("");
+
   const translationsQuery = useTranslations();
   const translateMutation = useTranslate();
   const deleteMutation = useDeleteTranslation();
+  const createDictionaryEntry = useCreateDictionaryEntry();
 
   function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -27,6 +32,28 @@ export function TranslationPage() {
 
   function isLanguage(value: string): value is Languages {
     return ["en", "ru", "de", "fr", "es"].includes(value);
+  }
+
+  function handleAdd(id: string) {
+    if (!translationsQuery.data) return;
+
+    const currentTranslation = translationsQuery.data.find(
+      (translation) => translation.id === id,
+    );
+
+    if (!currentTranslation) return;
+
+    if (selectedFolder === "") return;
+
+    createDictionaryEntry.mutate({
+      translationId: currentTranslation.id,
+      dictionaryFolderId:
+        selectedFolder === "none" ? undefined : selectedFolder,
+      sourceText: currentTranslation.sourceText,
+      translatedText: currentTranslation.translatedText,
+      sourceLanguage: currentTranslation.sourceLanguage,
+      targetLanguage: currentTranslation.targetLanguage,
+    });
   }
 
   return (
@@ -85,6 +112,11 @@ export function TranslationPage() {
         <p>Current translation: {translateMutation.data.translatedText}</p>
       )}
 
+      <DictionarySaving
+        selectedFolder={selectedFolder}
+        saveSelectedFolder={setSelectedFolder}
+      ></DictionarySaving>
+
       {deleteMutation.isError && <p>Failed to delete translation.</p>}
 
       <p>Translation History</p>
@@ -94,10 +126,19 @@ export function TranslationPage() {
         <p>No translations yet</p>
       )}
 
+      {createDictionaryEntry.isSuccess && <p>Translation saved</p>}
+      {createDictionaryEntry.isError && (
+        <p>Can't save your translation. Please, try again later.</p>
+      )}
+
       {translationsQuery.isSuccess && translationsQuery.data.length > 0 && (
         <TranslationList
           translations={translationsQuery.data}
           onDelete={handleDelete}
+          onAdd={handleAdd}
+          isSaveDisabled={
+            createDictionaryEntry.isPending || selectedFolder === ""
+          }
         ></TranslationList>
       )}
     </>
