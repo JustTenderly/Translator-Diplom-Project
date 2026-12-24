@@ -18,7 +18,6 @@ export function AppLayout() {
           <NavLink to="/dashboard">Dashboard</NavLink>
           <NavLink to="/translate">Translation</NavLink>
           <NavLink to="/dictionary">Dictionary</NavLink>
-          <NavLink to="/flashcard">Flashcard</NavLink>
           <NavLink to="/practice">Practice</NavLink>
           <NavLink to="/profile">Profile</NavLink>
           <button onClick={handleLogout}>Log out</button>

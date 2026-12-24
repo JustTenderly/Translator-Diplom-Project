@@ -2,7 +2,6 @@ import { Route, Routes } from "react-router";
 import { AppLayout } from "./layouts/AppLayout";
 import { DashboardPage } from "./pages/DashboardPage";
 import { DictionaryPage } from "./pages/DictionaryPage";
-import { FlashcardPage } from "./pages/FlashcardPage";
 import { LandingPage } from "./pages/LandingPage";
 import { LoginPage } from "./pages/LoginPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -40,11 +39,6 @@ function App() {
             <Route
               path="/dictionary"
               element={<DictionaryPage></DictionaryPage>}
-            ></Route>
-
-            <Route
-              path="/flashcard"
-              element={<FlashcardPage></FlashcardPage>}
             ></Route>
 
             <Route
